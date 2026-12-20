@@ -1,0 +1,24 @@
+# Give this to the face & skeleton owner to add under "services:" in docker-compose.yml.
+# Change the volume name and file name to match what the collector really writes.
+
+  brain:
+    build: ./brain
+    environment:
+      HISTORY: /history/history.csv   # file the collector writes
+      INTERVAL: 30                    # seconds between predictions
+    volumes:
+      - history:/history:ro           # read the collector's history, never change it
+      - brain-out:/out                # prediction.json + brain.log, for the web page
+    read_only: true                   # container filesystem is read-only
+    depends_on:
+      - collector
+    restart: unless-stopped
+
+# and the web service mounts the brain's output to show it:
+#   web:
+#     volumes:
+#       - brain-out:/usr/share/nginx/html/brain:ro
+#
+# volumes:
+#   history:
+#   brain-out:
