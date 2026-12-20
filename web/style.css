@@ -1,0 +1,781 @@
+
+/* =====================================
+   1. GENERAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #101e40;
+    color: #f4f7ff;
+    min-height: 100vh;
+}
+
+:root {
+    --background: #101e40;
+    --panel: #203967;
+    --border: #31558c;
+    --blue: #35b9f5;
+    --green: #35d88a;
+    --purple: #a36aff;
+    --orange: #ff9e45;
+    --text-muted: #b6c9ed;
+}
+
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+.header {
+    min-height: 100px;
+    padding: 20px 35px;
+    background: #14294f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+    font-size: 42px;
+}
+
+.brand h1 {
+    font-size: 35px;
+}
+
+.tagline {
+    font-size: 17px;
+    color: #9dbbfa;
+    border-left: 1px solid #49658f;
+    padding-left: 20px;
+}
+
+.header-right {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    color: #a9c9ff;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.live-dot {
+    height: 10px;
+    width: 10px;
+    background: var(--green);
+    border-radius: 50%;
+}
+
+
+/* =====================================
+   3. DASHBOARD LAYOUT
+===================================== */
+
+.dashboard {
+    max-width: 1550px;
+    margin: auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #244477, #1b305a);
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================
+   4. PET SECTION
+===================================== */
+
+.pet-card {
+    grid-row: span 2;
+    min-height: 510px;
+    background: radial-gradient(circle at 40% 45%, #3877ba, #203d72 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.speech-bubble {
+    position: absolute;
+    top: 22px;
+    right: 20px;
+    max-width: 230px;
+    padding: 18px;
+    background: #d9e8ff;
+    color: #18335f;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+}
+
+.speech-bubble h2 {
+    font-size: 19px;
+}
+
+.speech-bubble span {
+    font-size: 20px;
+}
+
+.pet-container {
+    width: 260px;
+    height: 250px;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.pet-screen {
+    width: 235px;
+    height: 190px;
+    background: linear-gradient(145deg, #b5eaff, #64c4f4);
+    border: 12px solid #102e64;
+    border-radius: 38px;
+    box-shadow:
+        inset 0 0 0 5px #64a6ed,
+        0 15px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+.pet-eyes {
+    color: #173b70;
+    font-size: 48px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.pet-stand {
+    width: 65px;
+    height: 32px;
+    background: #173d77;
+    border-radius: 0 0 10px 10px;
+    margin-top: -3px;
+}
+
+.pet-base {
+    width: 125px;
+    height: 20px;
+    background: #173d77;
+    border-radius: 50px;
+}
+
+.pet-decoration {
+    position: absolute;
+    top: 0;
+    right: -30px;
+    font-size: 40px;
+    color: #ffdf6e;
+    animation: float 2s infinite alternate;
+}
+
+.mood-badge {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #173e70;
+    border-radius: 50px;
+    padding: 12px 35px;
+    margin-top: 15px;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.mood-badge span:first-child {
+    font-size: 35px;
+}
+
+.pet-description {
+    color: #d4e7ff;
+    margin-top: 15px;
+    font-size: 19px;
+    text-align: center;
+}
+
+.mood-preview {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #d4e7ff;
+}
+
+.mood-preview select {
+    background: #173e70;
+    border: 1px solid #6387b8;
+    border-radius: 8px;
+    padding: 7px;
+    color: white;
+}
+
+
+/* =====================================
+   5. METRIC CARDS
+===================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.metric-card {
+    min-height: 150px;
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: center;
+    column-gap: 15px;
+    row-gap: 12px;
+}
+
+.metric-icon {
+    font-size: 43px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cpu-icon {
+    color: var(--blue);
+}
+
+.ram-icon {
+    color: var(--green);
+}
+
+.disk-icon {
+    color: var(--purple);
+}
+
+.temp-icon {
+    color: var(--orange);
+}
+
+.metric-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.metric-info strong {
+    font-size: 34px;
+}
+
+.progress-track {
+    height: 13px;
+    background: #142b53;
+    border-radius: 20px;
+    overflow: hidden;
+    grid-column: 1 / -1;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.cpu-fill {
+    background: var(--blue);
+}
+
+.ram-fill {
+    background: var(--green);
+}
+
+.disk-fill {
+    background: var(--purple);
+}
+
+.temp-fill {
+    background: var(--orange);
+}
+
+
+/* =====================================
+   6. BRAIN PREDICTION
+===================================== */
+
+.prediction-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(120deg, #343b7b, #493b81);
+}
+
+.prediction-icon {
+    font-size: 65px;
+}
+
+.prediction-content h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.prediction-content h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.prediction-content p {
+    color: #c1c5f7;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   7. ALERTS
+===================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.alert-count,
+.report-label {
+    color: #c4d5f6;
+    background: #2b4779;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.alert-item {
+    display: grid;
+    grid-template-columns: 12px 55px 1fr;
+    align-items: center;
+    gap: 12px;
+    color: #d8e5ff;
+    font-size: 15px;
+    padding: 5px;
+}
+
+.alert-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.alert-dot.normal {
+    background: var(--green);
+}
+
+.alert-dot.warning {
+    background: var(--orange);
+}
+
+.alert-dot.danger {
+    background: #ff5b78;
+}
+
+.alert-time {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+
+/* =====================================
+   8. REPORT AND CHART
+===================================== */
+
+.report-card {
+    min-width: 0;
+}
+
+.report-heading {
+    margin-bottom: 15px;
+}
+
+.chart-container {
+    width: 100%;
+    height: 190px;
+    position: relative;
+}
+
+#system-chart {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #c8d8f7;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.cpu-legend {
+    background: var(--blue);
+}
+
+.ram-legend {
+    background: var(--green);
+}
+
+.disk-legend {
+    background: var(--purple);
+}
+
+
+/* =====================================
+   9. FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #91a9ce;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   10. ANIMATIONS
+===================================== */
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =====================================
+   11. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-card {
+        grid-row: auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .brand {
+        flex-wrap: wrap;
+    }
+
+    .tagline {
+        border: none;
+        padding: 0;
+        width: 100%;
+    }
+
+    .dashboard {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-card {
+        min-height: 470px;
+        padding: 15px;
+    }
+
+    .speech-bubble {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-bottom: 10px;
+    }
+
+    .prediction-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .alert-item {
+        grid-template-columns: 12px 45px 1fr;
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+}
+
+/* =====================================
+   KAJO - 3D ORANGE CAT
+===================================== */
+
+.pet-card {
+    grid-row: span 2;
+    min-height: 510px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 45% 48%,
+            #438bd0 0%,
+            #28558e 55%,
+            #1d3b70 100%
+        );
+}
+
+.kajo-stage {
+    width: 100%;
+    height: 310px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    margin-top: 30px;
+}
+
+.kajo-image {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 330px);
+    height: 300px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 15px 15px rgba(0, 0, 0, 0.25));
+
+    animation: kajo-float 3s ease-in-out infinite;
+}
+
+.kajo-glow {
+    position: absolute;
+    bottom: 10px;
+
+    width: 75%;
+    height: 35px;
+
+    background: rgba(65, 183, 255, 0.5);
+    filter: blur(18px);
+    border-radius: 50%;
+}
+
+.kajo-nameplate {
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    min-width: 210px;
+    padding: 10px 28px;
+
+    margin-top: -5px;
+
+    border: 2px solid #426caa;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #173a70,
+        #102b59
+    );
+
+    color: #ffbd48;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.kajo-nameplate span:first-child {
+    font-size: 30px;
+}
+
+.speech-bubble {
+    position: absolute;
+    top: 22px;
+    right: 20px;
+
+    z-index: 4;
+
+    max-width: 235px;
+
+    padding: 18px;
+
+    background: #e3edff;
+    color: #18335f;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.speech-bubble::after {
+    content: "";
+
+    position: absolute;
+    bottom: -12px;
+    left: 25px;
+
+    border-width: 14px 14px 0 0;
+    border-style: solid;
+    border-color: #e3edff transparent transparent transparent;
+}
+
+.speech-bubble h2 {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.paw-decoration {
+    position: absolute;
+    z-index: 1;
+
+    font-size: 32px;
+    opacity: 0.35;
+
+    animation: paw-float 4s ease-in-out infinite;
+}
+
+.paw-one {
+    left: 8%;
+    top: 35%;
+}
+
+.paw-two {
+    right: 8%;
+    bottom: 30%;
+    animation-delay: 1.5s;
+}
+
+@keyframes kajo-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes paw-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+
+    .kajo-stage {
+        height: 270px;
+    }
+
+    .kajo-image {
+        height: 260px;
+    }
+
+    .speech-bubble {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 10px;
+    }
+
+    .pet-card {
+        min-height: 480px;
+    }
+
+}

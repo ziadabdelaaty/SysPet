@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysPet - Your Computer Has Feelings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">🤖</div>
+            <h1>SysPet</h1>
+            <span class="tagline">Your computer has feelings.</span>
+        </div>
+
+        <div class="header-right">
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                <span id="connection-status">Demo Mode</span>
+            </span>
+            <span id="clock">00:00:00</span>
+        </div>
+    </header>
+
+
+    <main class="dashboard">
+
+        <!-- PET SECTION -->
+        <section class="pet-card panel">
+
+    <div class="speech-bubble">
+        <h2 id="pet-message">Everything looks good!</h2>
+        <span>❤️</span>
+    </div>
+
+    <div class="kajo-stage">
+
+        <div class="paw-decoration paw-one">🐾</div>
+        <div class="paw-decoration paw-two">🐾</div>
+
+        <img
+            src="images/kajo.png"
+            alt="Kajo, the orange SysPet cat"
+            class="kajo-image"
+            id="kajo-image"
+        >
+
+        <div class="kajo-glow"></div>
+
+    </div>
+
+    <div class="kajo-nameplate">
+        <span>🐾</span>
+        <span>Kajo</span>
+    </div>
+
+    <p class="pet-description" id="mood-description">
+        Your PC is in great shape!
+    </p>
+
+    <div class="mood-preview">
+        <label for="mood-preview">Preview mood:</label>
+
+        <select id="mood-preview">
+            <option value="auto">Automatic</option>
+            <option value="happy">Happy</option>
+            <option value="tired">Tired</option>
+            <option value="hungry">Hungry</option>
+            <option value="feverish">Feverish</option>
+            <option value="scared">Scared</option>
+            <option value="worried">Worried</option>
+            <option value="sleeping">Sleeping</option>
+        </select>
+    </div>
+
+</section>
+
+
+        <!-- SYSTEM METRICS -->
+        <section class="metrics-grid">
+
+            <article class="metric-card panel">
+                <div class="metric-icon cpu-icon">▦</div>
+                <div class="metric-info">
+                    <h3>CPU Usage</h3>
+                    <strong id="cpu-value">18%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill cpu-fill" id="cpu-bar"></div>
+                </div>
+            </article>
+
+
+            <article class="metric-card panel">
+                <div class="metric-icon ram-icon">▥</div>
+                <div class="metric-info">
+                    <h3>Memory Usage</h3>
+                    <strong id="ram-value">42%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill ram-fill" id="ram-bar"></div>
+                </div>
+            </article>
+
+
+            <article class="metric-card panel">
+                <div class="metric-icon disk-icon">◉</div>
+                <div class="metric-info">
+                    <h3>Disk Usage</h3>
+                    <strong id="disk-value">57%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill disk-fill" id="disk-bar"></div>
+                </div>
+            </article>
+
+
+            <article class="metric-card panel">
+                <div class="metric-icon temp-icon">🌡</div>
+                <div class="metric-info">
+                    <h3>Temperature</h3>
+                    <strong id="temp-value">48°C</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill temp-fill" id="temp-bar"></div>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- BRAIN PREDICTION -->
+        <section class="prediction-card panel">
+
+            <div class="prediction-icon">🧠</div>
+
+            <div class="prediction-content">
+                <h2>Brain Prediction</h2>
+
+                <h3 id="prediction-status">
+                    No issues predicted!
+                </h3>
+
+                <p id="prediction-reason">
+                    Your system seems stable for the next 30 minutes.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ALERTS -->
+        <section class="alerts-card panel">
+
+            <div class="section-heading">
+                <h2>🛡 Recent Alerts</h2>
+                <span class="alert-count" id="alert-count">0 alerts</span>
+            </div>
+
+            <div class="alerts-list" id="alerts-list">
+
+                <div class="alert-item">
+                    <span class="alert-dot normal"></span>
+                    <span class="alert-time">Now</span>
+                    <span>Everything is normal.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM REPORT -->
+        <section class="report-card panel">
+
+            <div class="section-heading report-heading">
+                <h2>📊 Last Hour Report</h2>
+
+                <span class="report-label">Live history</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="system-chart"></canvas>
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-dot cpu-legend"></i> CPU</span>
+                <span><i class="legend-dot ram-legend"></i> RAM</span>
+                <span><i class="legend-dot disk-legend"></i> Disk</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>SysPet © 2026 | Keeping an eye on your computer 🐾</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
