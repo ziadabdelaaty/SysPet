@@ -12,7 +12,7 @@ if [ ! -f "$LOG_FILE" ]; then
     echo "timestamp,cpu_percent,mem_used_percent,disk_used_percent,network_rx_bytes,network_tx_bytes,temperature_c,load_1m" > "$LOG_FILE"
 fi
 
-# Read CPU information
+# Read CPU information.
 read_cpu() {
     awk '/^cpu / {
         total = 0
