@@ -10,7 +10,7 @@ END {
     printf "%-6s %6s %12s %12s %12s   %s\n", "metric", "tests", "moving avg", "trend", "last value", "best"
     for (k = 1; k <= nm; k++) {
         m = name[k]
-        if (!(m in col)) continue
+        if (!usable(m)) continue
         tests = e_ma = e_tr = e_last = 0
         j = 1
         for (i = 1; i <= n; i++) {

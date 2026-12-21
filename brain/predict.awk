@@ -4,10 +4,11 @@
 
 END {
     if (n < 3) { print "brain: not enough history yet (" n " readings)"; exit 1 }
-    mood = "ok"; why = ""; json = ""
+    mood = "ok"; why = ""; json = ""; used = 0
     for (k = 1; k <= nm; k++) {
         m = name[k]
-        if (!(m in col)) continue        # this metric is not in the history file
+        if (!usable(m)) continue         # not in the history file, or NA
+        used++
 
         # learn "normal": mean and standard deviation over the whole history
         s = ss = 0
@@ -28,6 +29,10 @@ END {
         json = json (json == "" ? "" : ",") \
                sprintf("{\"name\":\"%s\",\"now\":%.2f,\"normal\":%.2f,\"predicted\":%.2f,\"limit\":%s,\"method\":\"%s\"}", \
                        m, v[m, n], mean, p, limit[m], method[m])
+    }
+    if (used == 0) {                     # never say "ok" without reading anything
+        print "brain: no metric from thresholds.conf is in the history header"
+        exit 1
     }
     if (why == "") why = "nothing reaches a limit in the next " H / 60 " min"
     print "MOOD: " mood " - " why
