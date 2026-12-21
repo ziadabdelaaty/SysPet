@@ -1,0 +1,65 @@
+# docker compose up --build      then open http://localhost:8080
+#
+#   collector --> history --> brain --> brain-out --\
+#                    \-----------------------------> web (the page)
+#   guard ------------------> guard-out ------------/
+
+# rules for every service (guard dog): read-only, no root powers
+x-hardened: &hardened
+  read_only: true                 # the container cannot change its own files
+  tmpfs: [/tmp]                   # except /tmp, which is in memory
+  cap_drop: [ALL]                 # no Linux capabilities
+  security_opt:
+    - no-new-privileges:true      # cannot become root later
+  restart: unless-stopped
+
+services:
+  collector:
+    <<: *hardened
+    build: ./collector
+    network_mode: host            # count the HOST's network traffic
+    volumes:
+      - history:/history
+
+  brain:
+    <<: *hardened
+    build: ./brain
+    environment:
+      INTERVAL: 10                # seconds between predictions
+    volumes:
+      - history:/history:ro
+      - brain-out:/out
+    depends_on: [collector]
+
+  web:
+    <<: *hardened
+    build: ./web
+    ports:
+      - "127.0.0.1:8080:8080"     # only this computer can open the page
+    volumes:
+      - history:/history:ro
+      - brain-out:/brain:ro
+      - guard-out:/guard:ro
+      - web-data:/site/data       # status.json + alerts.log
+    depends_on: [collector, brain]
+
+  guard:
+    <<: *hardened
+    build: ./guard
+    pid: host                     # see the HOST's processes
+    network_mode: host            # see the HOST's listening ports
+    environment:
+      INTERVAL: 30
+    volumes:
+      - /etc:/host/etc:ro         # files to hash
+      - /var/log:/host/var/log:ro # auth.log, if this computer has one
+      - guard-state:/state
+      - guard-out:/out
+    depends_on: [web]             # port 8080 must be open before the guard saves "normal"
+
+volumes:
+  history:
+  brain-out:
+  guard-out:
+  guard-state:
+  web-data:
