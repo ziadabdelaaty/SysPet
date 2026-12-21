@@ -10,7 +10,10 @@ TMP="$(mktemp -d)"
 export STATE_DIR="$TMP/state" OUT_DIR="$TMP/out"
 export AUTH_LOG="$TMP/auth.log" WATCH_LIST="$TMP/watch.list"
 
+export KNOWN_PROCS="$TMP/known.txt"     # our own list here, so "yes" counts as unknown
+
 touch "$AUTH_LOG"
+echo "# nothing is allowed" > "$KNOWN_PROCS"   # not empty: awk needs at least one line
 echo "hello" > "$TMP/important.conf"
 echo "$TMP/important.conf" > "$WATCH_LIST"
 
