@@ -2,10 +2,10 @@
 
 # SysPet - Senses Collector
 
-LOG_FILE="${LOG_FILE:-collector/metrics.csv}"   # run.sh and Docker choose another place
+LOG_FILE="collector/metrics.csv"
 
 # Create log folder if it does not exist
-mkdir -p "$(dirname "$LOG_FILE")"
+mkdir -p collector
 
 # Create CSV header if file is new
 if [ ! -f "$LOG_FILE" ]; then
