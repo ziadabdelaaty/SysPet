@@ -1,0 +1,14 @@
+# known_processes.txt - processes that are ALLOWED to use a lot of CPU.
+# One name per line, exactly as "ps -eo comm" shows it (max 15 characters).
+# PLACEHOLDERS: replace with what is normal on YOUR machine.
+# Find them with:  ps -eo %cpu,comm --sort=-%cpu | head
+systemd
+dockerd
+containerd
+code
+node
+firefox
+chrome
+gnome-shell
+Xorg
+java
