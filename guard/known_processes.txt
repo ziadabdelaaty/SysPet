@@ -12,5 +12,3 @@ chrome
 gnome-shell
 Xorg
 java
-# "yes" is our own CPU stress test: it must make the pet Tired, not Scared
-yes
