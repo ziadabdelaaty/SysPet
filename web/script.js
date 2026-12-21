@@ -3,12 +3,15 @@
 // 1. CONFIGURATION
 // ==========================================
 
-// Keep true while developing the webpage.
-// Change to false when the real API is ready.
+// true  = made-up numbers, to work on the page alone.
+// false = real numbers from data/status.json, written by status.sh.
 
-const DEMO_MODE = true;
+const DEMO_MODE = false;
 
-const API_URL = "/api/status";
+const API_URL = "data/status.json";
+
+// If the newest reading is older than this, the collector has stopped.
+const MAX_AGE_SECONDS = 30;
 
 const UPDATE_INTERVAL = 5000;
 
@@ -210,7 +213,10 @@ function updateMetrics(data) {
     const cpu = Number(data.cpu);
     const ram = Number(data.ram);
     const disk = Number(data.disk);
-    const temperature = Number(data.temperature);
+
+    // WSL and VMs have no temperature sensor: the value is null there.
+    const hasTemperature = data.temperature !== null;
+    const temperature = hasTemperature ? Number(data.temperature) : 0;
 
     if (
         ![cpu, ram, disk, temperature].every(Number.isFinite) ||
@@ -226,7 +232,7 @@ function updateMetrics(data) {
 elements.ram.textContent = ram.toFixed(1) + "%";
 elements.disk.textContent = disk.toFixed(1) + "%";
 elements.temperature.textContent =
-    temperature.toFixed(1) + "°C";
+    hasTemperature ? temperature.toFixed(1) + "°C" : "N/A";
 
     elements.cpuBar.style.width = cpu + "%";
     elements.ramBar.style.width = ram + "%";
@@ -333,7 +339,10 @@ function updateAlerts(alerts) {
         const time = document.createElement("span");
 
         time.className = "alert-time";
-        time.textContent = alert.time || "--:--";
+        // status.sh sends epoch seconds; show them in the viewer's time zone.
+        time.textContent = typeof alert.time === "number"
+            ? new Date(alert.time * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : alert.time || "--:--";
 
         const message = document.createElement("span");
 
@@ -355,6 +364,15 @@ function updateAlerts(alerts) {
 // ==========================================
 
 function addHistoryPoint(data) {
+
+    // Real mode: status.json already has the last hour, one point per minute
+    // as [time, cpu, ram, disk].
+    if (data.history) {
+        history = data.history.map(([time, cpu, ram, disk]) => ({
+            time: new Date(time * 1000), cpu, ram, disk
+        }));
+        return;
+    }
 
     history.push({
 
@@ -499,6 +517,13 @@ function renderDashboard(data) {
 
     updateMood(selectedMood);
 
+    // In real mode, say exactly why the pet feels this way.
+    if (previewMood === "auto" && data.reason) {
+        elements.moodDescription.textContent = data.reason;
+    }
+
+    systemData = data;
+
     updatePrediction(data.prediction);
 
     updateAlerts(data.alerts);
@@ -564,13 +589,16 @@ async function fetchRealData() {
 
         const data = await response.json();
 
-        // Expected JSON structure:
-        // cpu, ram, disk, temperature, mood,
-        // prediction, alerts
+        // JSON structure (see status.sh):
+        // time, cpu, ram, disk, temperature, mood, reason,
+        // prediction, alerts, history
 
         renderDashboard(data);
 
-        elements.connectionStatus.textContent = "Live";
+        const age = Date.now() / 1000 - data.time;
+
+        elements.connectionStatus.textContent =
+            age > MAX_AGE_SECONDS ? "No new data" : "Live";
 
     } catch (error) {
 
