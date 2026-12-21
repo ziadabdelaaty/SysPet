@@ -1,8 +1,0 @@
-# watch.list - files whose sha256 hash is checked (paths on the host).
-# A change in any of them makes the pet scared, until baseline.sh is run again.
-# Only files the guard can read are checked (not /etc/shadow, which needs root).
-/etc/passwd
-/etc/group
-/etc/hosts
-/etc/crontab
-/etc/ssh/sshd_config
