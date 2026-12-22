@@ -265,9 +265,11 @@ function updateMood(moodKey) {
 
     elements.moodBadge.style.color = mood.color;
 
-    const kajoImage = document.getElementById("kajo-image");
+    // Kajo's face and movement: style.css shows the face
+    // for this mood (see the SVG in index.html).
+    const kajoBody = document.getElementById("kajo-body");
 
-kajoImage.className = "kajo-image mood-" + moodKey;
+    kajoBody.className = "kajo-body mood-" + moodKey;
 
 }
 

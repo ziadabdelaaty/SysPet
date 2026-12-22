@@ -43,12 +43,144 @@
         <div class="paw-decoration paw-one">🐾</div>
         <div class="paw-decoration paw-two">🐾</div>
 
+        <!-- Kajo + a face layer on top. script.js sets the class
+             mood-<name> on kajo-body; style.css shows the face for
+             that mood and plays its animation. The SVG uses the same
+             size as kajo.png (1280 x 1229), so its shapes sit on the
+             cat's eyes and mouth. Happy has no layer: the photo is
+             already happy. -->
+        <div class="kajo-body mood-happy" id="kajo-body">
+
         <img
             src="images/kajo.png"
             alt="Kajo, the orange SysPet cat"
             class="kajo-image"
             id="kajo-image"
         >
+
+        <svg class="kajo-face" viewBox="0 0 1280 1229"
+             preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+
+            <defs>
+                <!-- soft edges, so the patches blend into the fur -->
+                <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="6"/>
+                </filter>
+                <filter id="blush" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="14"/>
+                </filter>
+                <radialGradient id="fur" cx="50%" cy="45%" r="60%">
+                    <stop offset="0%" stop-color="#f39a48"/>
+                    <stop offset="100%" stop-color="#e2711f"/>
+                </radialGradient>
+                <radialGradient id="muzzle" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#fad6bb"/>
+                    <stop offset="100%" stop-color="#f3c6a6"/>
+                </radialGradient>
+                <clipPath id="eye-left">
+                    <ellipse cx="545" cy="378" rx="82" ry="74"/>
+                </clipPath>
+                <clipPath id="eye-right">
+                    <ellipse cx="824" cy="323" rx="76" ry="74"/>
+                </clipPath>
+                <!-- the patches that hide the photo's own eyes / mouth -->
+                <g id="hide-eyes" filter="url(#soft)">
+                    <ellipse cx="545" cy="378" rx="94" ry="86" fill="url(#fur)"/>
+                    <ellipse cx="824" cy="323" rx="88" ry="86" fill="url(#fur)"/>
+                </g>
+                <ellipse id="hide-mouth" cx="705" cy="514" rx="112" ry="68"
+                         fill="url(#muzzle)" filter="url(#soft)"/>
+            </defs>
+
+            <!-- TIRED: heavy eyelids, flat mouth, Z -->
+            <g class="face face-tired">
+                <g clip-path="url(#eye-left)">
+                    <rect x="455" y="295" width="180" height="92" fill="url(#fur)"/>
+                </g>
+                <g clip-path="url(#eye-right)">
+                    <rect x="740" y="240" width="170" height="90" fill="url(#fur)"/>
+                </g>
+                <path d="M466 387 Q545 400 624 387" class="line"/>
+                <path d="M750 330 Q824 343 898 330" class="line"/>
+                <use href="#hide-mouth"/>
+                <path d="M650 520 q28 -12 55 0 q28 12 55 0" class="line"/>
+                <path d="M470 270 q10 30 0 45 a14 14 0 1 1 -1 0" class="sweat"/>
+                <text x="230" y="250" class="mark z1">z</text>
+                <text x="150" y="170" class="mark z2">Z</text>
+            </g>
+
+            <!-- HUNGRY: begging eyes, small open mouth, drool, a fish -->
+            <g class="face face-hungry">
+                <circle cx="575" cy="350" r="16" fill="#fff"/>
+                <circle cx="852" cy="296" r="15" fill="#fff"/>
+                <circle cx="520" cy="405" r="9" fill="#fff"/>
+                <circle cx="800" cy="350" r="8" fill="#fff"/>
+                <use href="#hide-mouth"/>
+                <path d="M662 495 Q684 512 705 495 Q726 512 748 495" class="line"/>
+                <ellipse cx="705" cy="535" rx="32" ry="26" fill="#6b1d17"/>
+                <path d="M684 545 Q705 525 726 545 Q718 575 705 578 Q692 575 684 545Z" fill="#f76356"/>
+                <path d="M752 540 q6 25 0 38 a12 12 0 1 1 -1 0" class="drool"/>
+                <text x="110" y="270" class="mark food">🐟</text>
+            </g>
+
+            <!-- FEVERISH: squeezed >< eyes, red cheeks, wavy mouth, thermometer -->
+            <g class="face face-feverish">
+                <use href="#hide-eyes"/>
+                <path d="M490 342 L595 380 L490 418" class="line thick"/>
+                <path d="M878 288 L772 324 L878 362" class="line thick"/>
+                <ellipse cx="505" cy="478" rx="62" ry="34" class="cheek" filter="url(#blush)"/>
+                <ellipse cx="900" cy="430" rx="62" ry="34" class="cheek" filter="url(#blush)"/>
+                <use href="#hide-mouth"/>
+                <path d="M640 520 q16 -14 32 0 q16 14 32 0 q16 -14 32 0 q16 14 32 0" class="line"/>
+                <g transform="rotate(28 745 520)">
+                    <rect x="745" y="508" width="150" height="24" rx="12" fill="#f4f4f4" stroke="#7a7a7a" stroke-width="5"/>
+                    <rect x="800" y="515" width="90" height="10" rx="5" fill="#e53935"/>
+                    <circle cx="895" cy="520" r="20" fill="#e53935" stroke="#7a7a7a" stroke-width="5"/>
+                </g>
+                <path d="M455 260 q10 30 0 45 a14 14 0 1 1 -1 0" class="sweat"/>
+                <path d="M925 230 q10 30 0 45 a14 14 0 1 1 -1 0" class="sweat"/>
+            </g>
+
+            <!-- SCARED: wide white eyes with tiny pupils, open O mouth, ! -->
+            <g class="face face-scared">
+                <use href="#hide-eyes"/>
+                <ellipse cx="545" cy="372" rx="76" ry="74" fill="#fff" stroke="#2b1207" stroke-width="10"/>
+                <ellipse cx="824" cy="318" rx="72" ry="72" fill="#fff" stroke="#2b1207" stroke-width="10"/>
+                <circle cx="550" cy="378" r="17" fill="#1a0a04"/>
+                <circle cx="820" cy="324" r="16" fill="#1a0a04"/>
+                <path d="M470 270 Q530 215 600 250" class="line thick"/>
+                <path d="M765 215 Q820 160 880 195" class="line thick"/>
+                <use href="#hide-mouth"/>
+                <ellipse cx="705" cy="528" rx="36" ry="46" fill="#4a0f0f" stroke="#2b1207" stroke-width="8"/>
+                <text x="200" y="240" class="mark alarm">!</text>
+                <text x="110" y="290" class="mark alarm small">!</text>
+            </g>
+
+            <!-- WORRIED: brows up in the middle, frown, sweat drop, ? -->
+            <g class="face face-worried">
+                <path d="M462 300 Q530 288 600 238" class="line thick"/>
+                <path d="M752 205 Q815 210 890 252" class="line thick"/>
+                <use href="#hide-mouth"/>
+                <path d="M645 540 Q705 492 765 540" class="line"/>
+                <path d="M935 270 q10 30 0 45 a14 14 0 1 1 -1 0" class="sweat"/>
+                <text x="170" y="250" class="mark question">?</text>
+            </g>
+
+            <!-- SLEEPING: closed eyes, small cat mouth, Zzz -->
+            <g class="face face-sleeping">
+                <use href="#hide-eyes"/>
+                <path d="M470 378 Q545 428 620 378" class="line thick"/>
+                <path d="M750 322 Q824 372 898 322" class="line thick"/>
+                <use href="#hide-mouth"/>
+                <path d="M665 500 Q685 522 705 500 Q725 522 745 500" class="line"/>
+                <text x="240" y="270" class="mark z1">z</text>
+                <text x="165" y="195" class="mark z2">z</text>
+                <text x="70" y="115" class="mark z3">Z</text>
+            </g>
+
+        </svg>
+
+        </div>
 
         <div class="kajo-glow"></div>
 
