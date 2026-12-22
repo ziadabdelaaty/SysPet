@@ -1,6 +1,6 @@
 
 // ==========================================
-// 1. CONFIGURATION
+// 1. CONFIGURATION.
 // ==========================================
 
 // Keep true while developing the webpage.
