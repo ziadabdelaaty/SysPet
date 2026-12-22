@@ -615,19 +615,225 @@ footer {
     margin-top: 30px;
 }
 
-.kajo-image {
+/* kajo-body holds the photo and the face layer, so they move together */
+.kajo-body {
     position: relative;
     z-index: 2;
 
     width: min(90%, 330px);
     height: 300px;
 
+    transform-origin: 50% 100%;
+    animation: kajo-float 3s ease-in-out infinite;
+}
+
+.kajo-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
     object-fit: contain;
 
     filter:
         drop-shadow(0 15px 15px rgba(0, 0, 0, 0.25));
 
-    animation: kajo-float 3s ease-in-out infinite;
+    transition: filter 0.6s;
+}
+
+/* ==========================================
+   KAJO'S FACE FOR EACH MOOD
+   ========================================== */
+
+/* Same box and same scaling as the photo, so the shapes land on the face */
+.kajo-face {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+.kajo-face .face {
+    display: none;
+}
+
+.mood-tired    .face-tired,
+.mood-hungry   .face-hungry,
+.mood-feverish .face-feverish,
+.mood-scared   .face-scared,
+.mood-worried  .face-worried,
+.mood-sleeping .face-sleeping {
+    display: inline;
+}
+
+.kajo-face .line {
+    fill: none;
+    stroke: #2b1207;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kajo-face .line.thick {
+    stroke-width: 13;
+}
+
+.kajo-face .sweat {
+    fill: #8fd3ff;
+    stroke: #3a8fd0;
+    stroke-width: 4;
+}
+
+.kajo-face .drool {
+    fill: #bfe6ff;
+    stroke: #6bb6e8;
+    stroke-width: 3;
+    animation: drip 1.6s ease-in infinite;
+}
+
+.kajo-face .cheek {
+    fill: #ff2d2d;
+    opacity: 0.55;
+}
+
+.kajo-face .mark {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 120px;
+    fill: #ffffff;
+    stroke: #173a70;
+    stroke-width: 6;
+    paint-order: stroke;
+}
+
+.kajo-face .z1 { font-size: 90px;  animation: zzz 2.4s ease-in-out infinite; }
+.kajo-face .z2 { font-size: 120px; animation: zzz 2.4s ease-in-out 0.6s infinite; }
+.kajo-face .z3 { font-size: 150px; animation: zzz 2.4s ease-in-out 1.2s infinite; }
+
+.kajo-face .alarm {
+    font-size: 190px;
+    fill: #ff4d4d;
+    animation: blink 0.5s steps(2) infinite;
+}
+
+.kajo-face .alarm.small {
+    font-size: 140px;
+}
+
+.kajo-face .question {
+    font-size: 170px;
+    fill: #64b5ff;
+    animation: bob 1.8s ease-in-out infinite;
+}
+
+.kajo-face .food {
+    font-size: 130px;
+    stroke: none;
+    animation: bob 1.4s ease-in-out infinite;
+}
+
+/* How Kajo moves in each mood */
+.mood-happy    { animation: kajo-hop 2.2s ease-in-out infinite; }
+.mood-tired    { animation: kajo-droop 3.5s ease-in-out infinite; }
+.mood-hungry   { animation: kajo-wobble 1.4s ease-in-out infinite; }
+.mood-feverish { animation: kajo-shiver 0.25s linear infinite; }
+.mood-scared   { animation: kajo-shake 0.35s linear infinite; }
+.mood-worried  { animation: kajo-tilt 2.6s ease-in-out infinite; }
+.mood-sleeping { animation: kajo-breathe 3.6s ease-in-out infinite; }
+
+/* Colour of the photo in each mood */
+.mood-feverish .kajo-image {
+    filter:
+        drop-shadow(0 0 18px rgba(255, 60, 60, 0.75))
+        saturate(1.35) hue-rotate(-12deg);
+}
+
+.mood-scared .kajo-image {
+    filter:
+        drop-shadow(0 0 16px rgba(178, 138, 255, 0.8))
+        brightness(1.05);
+}
+
+.mood-tired .kajo-image {
+    filter:
+        drop-shadow(0 15px 15px rgba(0, 0, 0, 0.25))
+        saturate(0.75);
+}
+
+.mood-sleeping .kajo-image {
+    filter:
+        drop-shadow(0 15px 15px rgba(0, 0, 0, 0.25))
+        brightness(0.8) saturate(0.7);
+}
+
+@keyframes kajo-hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    40%      { transform: translateY(-16px) scale(0.98, 1.03); }
+    55%      { transform: translateY(0) scale(1.03, 0.97); }
+}
+
+@keyframes kajo-droop {
+    0%, 100% { transform: translateY(4px) rotate(-2deg); }
+    50%      { transform: translateY(10px) rotate(2deg); }
+}
+
+@keyframes kajo-wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(3deg); }
+}
+
+@keyframes kajo-shiver {
+    0%, 100% { transform: translateX(-2px); }
+    50%      { transform: translateX(2px); }
+}
+
+@keyframes kajo-shake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25%      { transform: translate(-5px, -3px) rotate(-2deg); }
+    75%      { transform: translate(5px, -3px) rotate(2deg); }
+}
+
+@keyframes kajo-tilt {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+}
+
+@keyframes kajo-breathe {
+    0%, 100% { transform: scale(1, 1); }
+    50%      { transform: scale(1.02, 1.04); }
+}
+
+@keyframes zzz {
+    0%   { opacity: 0; transform: translate(0, 20px); }
+    40%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-30px, -40px); }
+}
+
+@keyframes blink {
+    0%   { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-20px); }
+}
+
+@keyframes drip {
+    0%   { transform: translateY(0) scaleY(0.6); opacity: 1; }
+    80%  { transform: translateY(18px) scaleY(1.2); opacity: 1; }
+    100% { transform: translateY(26px) scaleY(1.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kajo-body,
+    .kajo-face * {
+        animation: none !important;
+    }
 }
 
 .kajo-glow {
@@ -763,7 +969,7 @@ footer {
         height: 270px;
     }
 
-    .kajo-image {
+    .kajo-body {
         height: 260px;
     }
 
